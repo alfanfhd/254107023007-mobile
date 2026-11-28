@@ -1,0 +1,79 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "12-week-12-testing-quality-assurance/**"
+      - ".github/workflows/flutter-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "12-week-12-testing-quality-assurance/**"
+      - ".github/workflows/flutter-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_DIR: 12-week-12-testing-quality-assurance
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test integration_test
+
+      - name: Static analysis
+        # Info tidak membuat gagal: SDK stable terbaru menandai import
+        # package:flutter/material.dart sebagai deprecated (info, bukan error).
+        run: flutter analyze --no-fatal-infos lib test integration_test
+
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Build release AAB
+        run: flutter build appbundle --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          path: |
+            ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+            ${{ env.APP_DIR }}/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: ${{ env.APP_DIR }}/coverage/lcov.info
+          if-no-files-found: warn
+          retention-days: 7

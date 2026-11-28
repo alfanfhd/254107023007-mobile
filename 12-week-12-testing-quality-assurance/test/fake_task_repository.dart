@@ -2,7 +2,7 @@ import 'package:testing_lab/task_repository.dart';
 
 class FakeTaskRepository implements TaskRepository {
   FakeTaskRepository({List<String>? initialTasks, this.error})
-      : _tasks = initialTasks ?? [];
+    : _tasks = initialTasks ?? [];
 
   final List<String> _tasks;
   final Exception? error;

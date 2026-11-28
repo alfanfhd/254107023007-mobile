@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:testing_lab/task_service.dart';
+
 import 'fake_task_repository.dart';
 
 void main() {
@@ -78,17 +79,13 @@ void main() {
       });
 
       test('melempar RangeError untuk index negatif', () async {
-        final service = TaskService(
-          FakeTaskRepository(initialTasks: ['A']),
-        );
+        final service = TaskService(FakeTaskRepository(initialTasks: ['A']));
 
         expect(() => service.deleteTask(-1), throwsRangeError);
       });
 
       test('melempar RangeError untuk index di luar jangkauan', () async {
-        final service = TaskService(
-          FakeTaskRepository(initialTasks: ['A']),
-        );
+        final service = TaskService(FakeTaskRepository(initialTasks: ['A']));
 
         expect(() => service.deleteTask(5), throwsRangeError);
       });

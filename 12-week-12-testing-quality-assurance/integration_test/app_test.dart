@@ -6,8 +6,7 @@ import 'package:testing_lab/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('pengguna dapat menambahkan dan menghapus tugas',
-      (tester) async {
+  testWidgets('pengguna dapat menambahkan dan menghapus tugas', (tester) async {
     app.main();
     await tester.pumpAndSettle();
 

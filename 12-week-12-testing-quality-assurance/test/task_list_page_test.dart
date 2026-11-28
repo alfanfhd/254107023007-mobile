@@ -1,27 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:testing_lab/task_list_page.dart';
+
 import 'fake_task_repository.dart';
 
 void main() {
   group('TaskListPage', () {
     testWidgets('menampilkan judul halaman', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaskListPage(repository: FakeTaskRepository()),
-        ),
+        MaterialApp(home: TaskListPage(repository: FakeTaskRepository())),
       );
       await tester.pumpAndSettle();
 
       expect(find.text('Daftar Tugas'), findsOneWidget);
     });
 
-    testWidgets('menampilkan pesan kosong saat tidak ada tugas',
-        (tester) async {
+    testWidgets('menampilkan pesan kosong saat tidak ada tugas', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaskListPage(repository: FakeTaskRepository()),
-        ),
+        MaterialApp(home: TaskListPage(repository: FakeTaskRepository())),
       );
       await tester.pumpAndSettle();
 
@@ -33,8 +31,9 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: TaskListPage(
-            repository:
-                FakeTaskRepository(initialTasks: ['Tugas 1', 'Tugas 2']),
+            repository: FakeTaskRepository(
+              initialTasks: ['Tugas 1', 'Tugas 2'],
+            ),
           ),
         ),
       );
@@ -44,12 +43,11 @@ void main() {
       expect(find.text('Tugas 2'), findsOneWidget);
     });
 
-    testWidgets('menambahkan tugas baru saat tombol simpan ditekan',
-        (tester) async {
+    testWidgets('menambahkan tugas baru saat tombol simpan ditekan', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaskListPage(repository: FakeTaskRepository()),
-        ),
+        MaterialApp(home: TaskListPage(repository: FakeTaskRepository())),
       );
       await tester.pumpAndSettle();
 
@@ -63,12 +61,9 @@ void main() {
       expect(find.text('Baca materi'), findsOneWidget);
     });
 
-    testWidgets('menampilkan error validasi saat judul kosong',
-        (tester) async {
+    testWidgets('menampilkan error validasi saat judul kosong', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaskListPage(repository: FakeTaskRepository()),
-        ),
+        MaterialApp(home: TaskListPage(repository: FakeTaskRepository())),
       );
       await tester.pumpAndSettle();
 
@@ -97,12 +92,9 @@ void main() {
       expect(find.text('Belum ada tugas'), findsOneWidget);
     });
 
-    testWidgets('membersihkan field setelah tugas ditambahkan',
-        (tester) async {
+    testWidgets('membersihkan field setelah tugas ditambahkan', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaskListPage(repository: FakeTaskRepository()),
-        ),
+        MaterialApp(home: TaskListPage(repository: FakeTaskRepository())),
       );
       await tester.pumpAndSettle();
 

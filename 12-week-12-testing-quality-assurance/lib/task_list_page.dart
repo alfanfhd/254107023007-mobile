@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'task_repository.dart';
 import 'task_service.dart';
 import 'is_valid_task_title.dart';
@@ -88,9 +89,7 @@ class _TaskListPageState extends State<TaskListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Daftar Tugas'),
-      ),
+      appBar: AppBar(title: const Text('Daftar Tugas')),
       body: Column(
         children: [
           Padding(
@@ -133,24 +132,24 @@ class _TaskListPageState extends State<TaskListPage> {
                     child: CircularProgressIndicator(),
                   )
                 : _tasks.isEmpty
-                    ? const Center(
-                        key: Key('empty-message'),
-                        child: Text('Belum ada tugas'),
-                      )
-                    : ListView.builder(
-                        key: const Key('task-list'),
-                        itemCount: _tasks.length,
-                        itemBuilder: (context, index) {
-                          return ListTile(
-                            title: Text(_tasks[index]),
-                            trailing: IconButton(
-                              key: Key('delete-task-$index'),
-                              icon: const Icon(Icons.delete),
-                              onPressed: () => _deleteTask(index),
-                            ),
-                          );
-                        },
-                      ),
+                ? const Center(
+                    key: Key('empty-message'),
+                    child: Text('Belum ada tugas'),
+                  )
+                : ListView.builder(
+                    key: const Key('task-list'),
+                    itemCount: _tasks.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        title: Text(_tasks[index]),
+                        trailing: IconButton(
+                          key: Key('delete-task-$index'),
+                          icon: const Icon(Icons.delete),
+                          onPressed: () => _deleteTask(index),
+                        ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
