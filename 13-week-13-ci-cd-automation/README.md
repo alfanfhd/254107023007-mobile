@@ -35,7 +35,7 @@ Permission: `contents: read`. `concurrency` membatalkan run lama pada ref yang s
 - `flutter test`: 22 test lulus.
 - `flutter build apk --release` → `app-release.apk` (44.7 MB); `flutter build appbundle --release` → `app-release.aab` (44.9 MB).
 
-Bukti run GitHub Actions: _isi link run dan hash commit setelah push_ → `https://github.com/alfanfhd/254107023007-mobile/actions`
+Bukti run GitHub Actions (commit `272e657`): semua step hijau (format, analyze, test, build APK, build AAB, upload artefak `android-builds` dan `coverage`) → https://github.com/alfanfhd/254107023007-mobile/actions/runs/46161727196
 
 ## Versioning
 
