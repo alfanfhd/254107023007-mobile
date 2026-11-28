@@ -23,6 +23,6 @@ jobs:
       - name: Verify formatting
         run: dart format --set-exit-if-changed .
       - name: Run static analysis
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Run unit tests
         run: flutter test

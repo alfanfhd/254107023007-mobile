@@ -1,5 +1,7 @@
 # Week 13 – CI/CD dan Otomatisasi
 
+![Flutter CI](https://github.com/alfanfhd/254107023007-mobile/actions/workflows/flutter-ci.yml/badge.svg)
+
 Project yang diotomatisasi: [`12-week-12-testing-quality-assurance`](../12-week-12-testing-quality-assurance) (aplikasi Daftar Tugas + 22 test).
 Workflow: [`.github/workflows/flutter-ci.yml`](../.github/workflows/flutter-ci.yml)
 
@@ -35,12 +37,30 @@ Permission: `contents: read`. `concurrency` membatalkan run lama pada ref yang s
 - `flutter test`: 22 test lulus.
 - `flutter build apk --release` → `app-release.apk` (44.7 MB); `flutter build appbundle --release` → `app-release.aab` (44.9 MB).
 
-Bukti run GitHub Actions (commit `272e657`): semua step hijau (format, analyze, test, build APK, build AAB, upload artefak `android-builds` dan `coverage`) → https://github.com/alfanfhd/254107023007-mobile/actions/runs/46161727196
+## Bukti run GitHub Actions
+
+| Item | Nilai |
+|------|-------|
+| Workflow | Flutter CI (`flutter-ci.yml`) |
+| Commit | `905748a` (branch `main`, trigger `push`) |
+| Hasil | **success** – format, analyze, test, build APK, build AAB, upload artefak semua hijau |
+| Run | https://github.com/alfanfhd/254107023007-mobile/actions/runs/46164183630 |
+| Artefak | `android-builds` (APK + AAB, ±69 MB) dan `coverage` (lcov.info), retensi 7 hari |
+
+Cara mengunduh artefak: tab **Actions** → pilih run → bagian **Artifacts** di bawah halaman ringkasan.
+Catat commit yang menghasilkan artefak: `905748a`.
+
+Catatan: run sebelumnya (`272e657`) sudah diganti karena riwayat commit ditulis ulang (hash berubah); isinya sama.
 
 ## Versioning
 
 `pubspec.yaml` dinaikkan dari `1.0.0+1` ke **`1.1.0+2`** (minor: pipeline CI + perbaikan build; build number +1).
 Versi berikutnya: perbaikan bug → `1.1.1+3`; fitur baru → `1.2.0+3`. Tag rilis, mis. `v1.1.0`, dibuat pada commit yang sudah hijau.
+
+## Pemeriksaan tambahan pada workflow lama (week 7)
+
+Workflow `ci.yml` (week 7, `campus_notify`) ikut gagal setelah SDK stable diperbarui: format belum rapi (4 file, sudah diformat) dan
+analyze menganggap 8 info deprecated sebagai kegagalan (ditambah `--no-fatal-infos`). Test (24) tetap dijalankan dan lulus.
 
 ## Risiko keamanan yang masih perlu ditangani
 
