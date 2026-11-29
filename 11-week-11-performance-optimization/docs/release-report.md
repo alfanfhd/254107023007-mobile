@@ -44,6 +44,21 @@ Perubahan teknis untuk Week 14:
 
 Data yang **sengaja tidak dikirim** ke Analytics/Crashlytics/AI: email, password, token (access/refresh, FCM), isi catatan, isi chat AI, ID pengguna, URL privat.
 
+## 2a. Keterbatasan akses dan jalur alternatif
+
+Penyusun tidak memiliki perangkat Android dan laptop tidak cukup kuat untuk emulator Android Studio.
+Sesuai catatan codelab ("jika akses layanan tidak tersedia, dokumentasikan demonstrasi alternatif beserta keterbatasannya"):
+
+| Bagian tugas | Jalur yang dipakai | Keterbatasan |
+|--------------|--------------------|--------------|
+| Build kandidat | AAB release (`1.1.0+2`) berhasil dibuild lokal | Bertanda tangan debug |
+| Distribusi ke tester | **[BELUM DIISI]** Firebase App Distribution ke teman ber-Android, atau tidak dilakukan | Tanpa perangkat Android, tidak ada bukti instalasi dan uji di perangkat |
+| Analytics | Aplikasi web (`flutter run -d chrome`), app `campus_notify (web)` di project Firebase | Hanya mewakili platform web, bukan perilaku Android |
+| Crashlytics | **Tidak diuji.** Crashlytics tidak mendukung web | Kode terpasang dan diuji unit; tidak ada bukti dashboard |
+
+Build web release (`flutter build web --release`) berhasil dikompilasi. Kode memasang penangan Crashlytics hanya di luar web.
+Unit test (`test/monitoring_test.dart`) membuktikan pemanggilan dan parameter yang benar, bukan bahwa data sampai ke dashboard.
+
 ## 3. Bukti distribusi
 
 **[BELUM DIISI]** — isi setelah menjalankan langkah di bagian 7.
