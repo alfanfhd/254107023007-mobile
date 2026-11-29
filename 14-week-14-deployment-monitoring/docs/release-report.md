@@ -80,15 +80,20 @@ Unit test (`test/monitoring_test.dart`) membuktikan pemanggilan dan parameter ya
 
 ## 5. Verifikasi telemetry (dashboard)
 
-**[BELUM DIISI]** — hanya diisi jika benar-benar terlihat di dashboard.
+Status akhir: **tidak terverifikasi di dashboard.**
 
-- [ ] Event `beta_feedback_sent` muncul di Analytics (DebugView atau laporan Events; laporan biasa bisa tertunda hingga 24 jam).
-- [ ] Error non-fatal uji muncul di Crashlytics dengan versi `1.1.0 (2)`, perangkat, dan stack trace.
-- [ ] Laporan tidak memuat kredensial atau data pribadi.
+| Pemeriksaan | Hasil |
+|-------------|-------|
+| Aplikasi web dijalankan (`flutter run -d chrome`), halaman Beta Monitoring dibuka, tombol event ditekan | Aplikasi menampilkan "Event beta_feedback_sent terkirim." ([screenshot](../screenshots/beta-monitoring-web.png)). Ini hanya berarti pemanggilan di kode tidak error |
+| Event muncul di Firebase Analytics | **Tidak terbukti.** Realtime yang diperiksa adalah stream app Android (bukan web) dan menunjukkan 0 pengguna; stream web belum sempat diverifikasi ulang. Kemungkinan sebab lain: Brave Shields memblokir Analytics, atau Realtime web tertunda |
+| Error non-fatal muncul di Crashlytics | **Tidak diuji.** Crashlytics tidak mendukung web dan tidak ada perangkat Android |
+| Laporan bebas kredensial/data pribadi | Ya. Login memakai data tiruan, event hanya membawa `screen_name` |
 
-Jika dashboard tidak bisa diakses: tulis di sini keterbatasannya dan demonstrasi alternatif yang dilakukan
-(mis. log `debugPrint`, test otomatis `test/monitoring_test.dart`). Test otomatis hanya membuktikan kode memanggil
-Analytics/Crashlytics dengan parameter yang benar, **bukan** bahwa data sampai ke dashboard.
+Yang dapat dipertanggungjawabkan: kode terpasang dan berjalan tanpa crash di web, serta test otomatis (`test/monitoring_test.dart`)
+membuktikan pemanggilan dan parameter yang benar. Test itu **bukan** bukti bahwa data sampai ke dashboard.
+
+Langkah lanjutan jika ingin melengkapi: pilih stream web di Analytics → Realtime, matikan Brave Shields, kirim event lagi;
+untuk Crashlytics dan distribusi diperlukan perangkat Android (mis. teman sebagai tester App Distribution).
 
 ## 6. Temuan, dampak, dan keputusan
 

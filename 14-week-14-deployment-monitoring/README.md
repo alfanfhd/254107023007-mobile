@@ -13,7 +13,7 @@
 | Crashlytics + satu event Analytics non-sensitif (kode) | Selesai | `lib/core/monitoring/monitoring_service.dart`, halaman `beta_monitoring_page.dart` |
 | Test otomatis monitoring | Selesai (36 test lulus) | `test/monitoring_test.dart` |
 | Distribusi beta dan uji di perangkat | Belum, tidak ada perangkat Android | `release-report.md` bagian 2a, 3, 4 |
-| Verifikasi dashboard Crashlytics/Analytics | Belum (diisi setelah dijalankan) | `release-report.md` bagian 5 |
+| Verifikasi dashboard Crashlytics/Analytics | Tidak terverifikasi (event terkirim dari aplikasi web, belum terlihat di dashboard; Crashlytics tidak didukung web) | `release-report.md` bagian 5 |
 | `docs/release-report.md` | Selesai (bagian bukti menunggu) | folder `docs/` |
 | Catatan penggunaan AI | Selesai | `release-report.md` bagian 8 |
 
@@ -28,4 +28,4 @@ Keterbatasan akses dan jalur alternatif dijelaskan di laporan. Tidak ada bukti d
 
 ## Screenshots
 
-Folder [`screenshots/`](screenshots) disiapkan untuk bukti (event Analytics di console, dll.) setelah dijalankan.
+- [`screenshots/beta-monitoring-web.png`](screenshots/beta-monitoring-web.png) – halaman Beta Monitoring di Chrome setelah tombol event ditekan (sisi aplikasi saja).
