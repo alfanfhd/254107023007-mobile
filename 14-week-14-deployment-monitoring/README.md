@@ -28,4 +28,6 @@ Keterbatasan akses dan jalur alternatif dijelaskan di laporan. Tidak ada bukti d
 
 ## Screenshots
 
-- [`screenshots/beta-monitoring-web.png`](screenshots/beta-monitoring-web.png) – halaman Beta Monitoring di Chrome setelah tombol event ditekan (sisi aplikasi saja).
+Halaman Beta Monitoring di Chrome setelah tombol event ditekan (bukti sisi aplikasi saja):
+
+![Beta Monitoring di Chrome](screenshots/beta-monitoring-web.png)

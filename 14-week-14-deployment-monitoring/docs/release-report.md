@@ -89,6 +89,8 @@ Status akhir: **tidak terverifikasi di dashboard.**
 | Error non-fatal muncul di Crashlytics | **Tidak diuji.** Crashlytics tidak mendukung web dan tidak ada perangkat Android |
 | Laporan bebas kredensial/data pribadi | Ya. Login memakai data tiruan, event hanya membawa `screen_name` |
 
+![Beta Monitoring di Chrome setelah tombol event ditekan](../screenshots/beta-monitoring-web.png)
+
 Yang dapat dipertanggungjawabkan: kode terpasang dan berjalan tanpa crash di web, serta test otomatis (`test/monitoring_test.dart`)
 membuktikan pemanggilan dan parameter yang benar. Test itu **bukan** bukti bahwa data sampai ke dashboard.
 
