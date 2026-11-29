@@ -10,6 +10,8 @@ import 'features/performance_lab/presentation/pages/performance_lab_page.dart';
 import 'pages/home_page.dart';
 import 'pages/announcement_page.dart';
 import 'features/notes/presentation/pages/notes_page.dart';
+import 'core/monitoring/monitoring_service.dart';
+import 'features/beta_monitoring/presentation/pages/beta_monitoring_page.dart';
 import 'features/chat_screen.dart';
 import 'messaging/push_service.dart';
 import 'routes.dart';
@@ -24,6 +26,7 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    MonitoringService().installErrorHandlers();
     registerBackgroundHandler();
   } catch (error) {
     debugPrint('Firebase tidak tersedia di platform ini: $error');
@@ -78,6 +81,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.performanceLab,
         builder: (context, state) => const PerformanceLabPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.betaMonitoring,
+        builder: (context, state) => const BetaMonitoringPage(),
       ),
     ],
   );

@@ -33,6 +33,12 @@ class HomePage extends ConsumerWidget {
             onPressed: () => context.go(AppRoutes.performanceLab),
           ),
           IconButton(
+            key: const Key('open_beta_monitoring'),
+            icon: const Icon(Icons.monitor_heart_outlined),
+            tooltip: 'Beta Monitoring',
+            onPressed: () => context.go(AppRoutes.betaMonitoring),
+          ),
+          IconButton(
             icon: const Icon(Icons.logout_rounded),
             tooltip: 'Logout',
             onPressed: () {

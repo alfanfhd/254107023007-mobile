@@ -6,6 +6,7 @@ class AppRoutes {
   static const notes = '/notes';
   static const aiChat = '/ai-chat';
   static const performanceLab = '/performance-lab';
+  static const betaMonitoring = '/beta-monitoring';
 }
 
 String routeFromMessage(Map<String, dynamic> data) {
