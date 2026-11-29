@@ -48,6 +48,8 @@ class MonitoringService {
 
   /// Pasang penangan error global. Panggil setelah `Firebase.initializeApp()`.
   void installErrorHandlers() {
+    // Crashlytics tidak mendukung web; jangan memasang handler di sana.
+    if (kIsWeb) return;
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
     PlatformDispatcher.instance.onError = (error, stack) {
       FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
