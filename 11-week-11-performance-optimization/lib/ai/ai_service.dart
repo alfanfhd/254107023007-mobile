@@ -45,8 +45,10 @@ class AiService {
     });
 
     final response = await _client.post(
-      Uri.parse('$_defaultUrl?key=$apiKey'),
-      headers: {'Content-Type': 'application/json'},
+      // API key dikirim lewat header, bukan query string, agar tidak tercatat
+      // di log proxy/server, riwayat, atau pesan error (OWASP M1/M5).
+      Uri.parse(_defaultUrl),
+      headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
       body: jsonEncode({'contents': contents}),
     );
 

@@ -1,0 +1,11 @@
+== SEBELUM perbaikan (commit dasar aeef6a7): flutter test test/security_test.dart ==
++0 -1: SEC-001: API key tidak boleh ada di URL key dikirim lewat header, bukan query string [E]
++2 -2: SEC-002: hardening AndroidManifest backup otomatis dimatikan [E]
++2 -3: SEC-002: hardening AndroidManifest cleartext (HTTP) dilarang [E]
++2 -4: SEC-002: hardening AndroidManifest network security config dipasang dan melarang cleartext [E]
++2 -5: SEC-006: higiene secrets di repo .gitignore mengecualikan keystore dan file secret [E]
++2 -5: Some tests failed.
+
+== SESUDAH perbaikan: flutter test (seluruh proyek) ==
++43: All tests passed!
++7: All tests passed!

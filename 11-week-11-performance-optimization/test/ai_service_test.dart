@@ -71,7 +71,8 @@ void main() {
       await fakeStorage.write(key: 'ai_api_key', value: 'dummy_gemini_key');
 
       final mockClient = MockClient((request) async {
-        expect(request.url.queryParameters['key'], 'dummy_gemini_key');
+        expect(request.headers['x-goog-api-key'], 'dummy_gemini_key');
+        expect(request.url.queryParameters.containsKey('key'), isFalse);
         return http.Response(
           jsonEncode({
             'candidates': [

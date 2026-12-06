@@ -46,3 +46,13 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets (jangan pernah di-commit)
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+
+# Simbol obfuscation rilis (disimpan terpisah, bukan di repo)
+/build/symbols/
