@@ -38,6 +38,12 @@ Test keamanan: [`test/security_test.dart`](../../11-week-11-performance-optimiza
 - **Perbaikan:** URL tanpa query, kunci dikirim lewat header `x-goog-api-key`.
 - **Sebelum:** test `SEC-001 ... key dikirim lewat header, bukan query string` **gagal**.
 - **Sesudah:** test lulus; test lama `ai_service_test.dart` yang justru mewajibkan `?key=` diperbarui agar memeriksa header.
+- **Bukti di browser (Chrome DevTools, aplikasi web, key palsu `KEY-PALSU-123`):** request POST ke `generativelanguage.googleapis.com` menampilkan
+  `:path /v1beta/models/gemini-1.5-flash:generateContent` **tanpa** `?key=`, dan header `X-Goog-Api-Key: KEY-PALSU-123`. Respons 400 (key palsu ditolak Google) menunjukkan kunci dikenali lewat header.
+
+  ![Request header SEC-001](../screenshots/sec-001-header.png)
+
+  Keterbatasan bukti: ini dari build web (debug), bukan dari perangkat Android. Kunci yang dipakai palsu; kunci asli tidak dimasukkan ke screenshot.
 - **Catatan:** kunci tetap ada di sisi klien dan bisa disadap di perangkat pengguna sendiri. Solusi penuh adalah backend perantara (tidak ada di proyek ini).
 
 ### SEC-002 – Hardening manifest (diperbaiki)
@@ -85,7 +91,7 @@ tidak ada celah di bagian ini. Unit test tidak membuktikan perlindungan Keystore
 ## Uji yang tidak dilakukan
 
 - Pengamatan `adb shell run-as ... shared_prefs` (demo codelab 4.6) **tidak dilakukan**: tidak ada perangkat/emulator Android.
-- Uji secure storage dan pinning di perangkat: tidak dilakukan.
+- Uji secure storage dan pinning di perangkat: tidak dilakukan. Bukti SEC-001 hanya dari build web.
 - MobSF dan secret scanning riwayat Git: tidak dijalankan.
 
 ## Penggunaan AI

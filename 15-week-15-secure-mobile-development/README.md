@@ -28,9 +28,15 @@ Perubahan kode dan test ada di proyek week 11: `lib/ai/ai_service.dart`, `androi
 `android/app/src/main/res/xml/network_security_config.xml`, `.gitignore`, dan `test/security_test.dart` (7 test baru).
 `flutter test`: **43 lulus** (sebelumnya 36). Test keamanan: 5 gagal sebelum perbaikan, semua lulus sesudahnya.
 
+## Bukti visual: SEC-001 (API key di header)
+
+Chrome DevTools pada aplikasi web, dengan key palsu: URL tanpa `?key=`, key ada di header `X-Goog-Api-Key`.
+
+![SEC-001 request header](screenshots/sec-001-header.png)
+
 ## Keterbatasan (jujur)
 
 - Tidak ada perangkat/emulator Android: demo `adb run-as` (codelab 4.6), uji secure storage di perangkat, dan uji pinning **tidak dilakukan**.
 - Secret scanning riwayat Git dan MobSF **belum dijalankan**.
 - Login masih tiruan; tidak ada pengujian otorisasi server karena tidak ada server.
-- Folder [`screenshots/`](screenshots) kosong: tidak ada bukti visual yang dibuat-buat. Bukti berupa keluaran test di `docs/test-evidence.txt`.
+- Satu-satunya screenshot adalah SEC-001 dari build web (key palsu), bukan dari perangkat Android. Bukti lain berupa keluaran test di `docs/test-evidence.txt`.
